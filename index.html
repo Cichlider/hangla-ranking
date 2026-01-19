@@ -6,7 +6,7 @@
     <title>从夯到拉排榜工具</title>
 
     <link rel="icon" type="image/png" href="logo.png">
-    
+
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     
     <style>
@@ -301,6 +301,12 @@
             cursor: grab; transition: transform 0.1s, box-shadow 0.2s;
             flex-shrink: 0; background: #222;
             border: 1px solid rgba(255,255,255,0.1);
+            
+            /* === 新增以下 3 行代码解决手机端问题 === */
+            -webkit-user-select: none; /* 禁止选中（变成蓝色高亮） */
+            user-select: none;         /* 标准禁止选中 */
+            -webkit-touch-callout: none; /* 核心：禁止iOS长按弹出“复制/保存”菜单 */
+            /* ==================================== */
         }
         .rank-item:active { cursor: grabbing; transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
 
