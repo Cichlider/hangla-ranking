@@ -218,7 +218,9 @@
 
         .mobile-toggle {
             position: absolute; left: 10px; top: 10px; z-index: 20;
-            background: transparent; border: none; color: var(--text-secondary);
+            background: transparent; border: none; 
+            /* 修改：从 text-secondary 改为 text-primary 以确保最亮显示 */
+            color: var(--text-primary);
             width: 40px; height: 40px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             opacity: 0; pointer-events: none;
@@ -226,6 +228,14 @@
             transform: translateX(-20px); 
             cursor: pointer;
         }
+        
+        /* 新增：必须添加这段代码，让SVG线条继承颜色 */
+        .mobile-toggle svg {
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
         .mobile-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
 
         .content-scroll { 
